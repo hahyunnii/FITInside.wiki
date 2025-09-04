@@ -1,18 +1,105 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>API 명세서</h1>
-<h2>사용자 관리</h2>
+# API 명세서
 
-MVP | Method | URI | Description | Request Body | Request Params | Response
--- | -- | -- | -- | -- | -- | --
-사용자 정보 조회 | GET | /api/user/me | 토큰 기반 사용자 정보 조회 | - | - | 성공 200: {"username": "string","email": "string","phone": "string","creatAt": "localDateTime"}
-회원가입 | POST | /api/auth | 회원가입 | {"userName": "string", "email": "string", "password": "string", "phone": "string"} | - | 성공 200: {"id": "long", "userName": "string", "email": "string", "phone": "string", "createdAt": "datetime"} 실패 401: {"error": "UNAUTHORIZED"}
-로그인 | POST | /api/auth/login | 로그인 | {"email": "string", "password": "string"} | - | 성공 200: {"token": "JWT_ACCESS_TOKEN"} 실패 401: {"error": "UNAUTHORIZED"}
-회원 정보 수정 | PUT | /api/user/username | 회원 정보 수정 | {"userName": "string"} | - | 성공 200: {"id": "long", "userName": "string", "email": "string", "phone": "string", "createdAt": "datetime"} 실패 401: {"error": "Not_found_Memeber"}
-회원 정보 수정 | PUT | /api/user/password | 회원 정보 수정 | {"password": "string"} | - | 성공 200: {"id": "long", "userName": "string", "email": "string", "phone": "string", "createdAt": "datetime"} 실패 401: {"error": "Not_found_Memeber"}
-회원 정보 수정 | PUT | /api/user/phone | 회원 정보 수정 | {"phone": "string"} | - | 성공 200: {"id": "long", "userName": "string", "email": "string", "phone": "string", "createdAt": "datetime"} 실패 401: {"error": "Not_found_Memeber"}
-회원 탈퇴 | DELETE | /api/users | 토큰 기반 회원 탈퇴 | - | - | 성공 200: {"id": "long", "userName": "string", "email": "string", "phone": "string", "createdAt": "datetime"} 실패 401: {"error": "Not_found_Memeber"}
+## 사용자 관리
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+| MVP | Method | URI | Description | Request Body | Request Params | Response |
+|-----|---------|-----|-------------|--------------|----------------|----------|
+| 사용자 정보 조회 | GET | /api/user/me | 토큰 기반 사용자 정보 조회 | - | - | 성공 200: `{"username": "string","email": "string","phone": "string","creatAt": "localDateTime"}` |
+| 회원가입 | POST | /api/auth | 회원가입 | `{"userName": "string", "email": "string", "password": "string", "phone": "string"}` | - | 성공 200: `{"id": "long", "userName": "string", "email": "string", "phone": "string", "createdAt": "datetime"}` 실패 401: `{"error": "UNAUTHORIZED"}` |
+| 로그인 | POST | /api/auth/login | 로그인 | `{"email": "string", "password": "string"}` | - | 성공 200: `{"token": "JWT_ACCESS_TOKEN"}` 실패 401: `{"error": "UNAUTHORIZED"}` |
+| 회원 정보 수정 | PUT | /api/user/username | 회원 정보 수정 | `{"userName": "string"}` | - | 성공 200: `{"id": "long", "userName": "string", "email": "string", "phone": "string", "createdAt": "datetime"}` 실패 401: `{"error": "Not_found_Memeber"}` |
+| 회원 정보 수정 | PUT | /api/user/password | 회원 정보 수정 | `{"password": "string"}` | - | 성공 200: `{"id": "long", "userName": "string", "email": "string", "phone": "string", "createdAt": "datetime"}` 실패 401: `{"error": "Not_found_Memeber"}` |
+| 회원 정보 수정 | PUT | /api/user/phone | 회원 정보 수정 | `{"phone": "string"}` | - | 성공 200: `{"id": "long", "userName": "string", "email": "string", "phone": "string", "createdAt": "datetime"}` 실패 401: `{"error": "Not_found_Memeber"}` |
+| 회원 탈퇴 | DELETE | /api/users | 토큰 기반 회원 탈퇴 | - | - | 성공 200: `{"id": "long", "userName": "string", "email": "string", "phone": "string", "createdAt": "datetime"}` 실패 401: `{"error": "Not_found_Memeber"}` |
+
+## 관리자 - 회원 관리
+
+| MVP | Method | URI | Description | Request Body | Request Params | Response |
+|-----|---------|-----|-------------|--------------|----------------|----------|
+| 회원 목록 조회 | GET | /api/admin/member | 관리자 권한으로 회원 정보 목록 조회 | - | - | 성공 200: `{"memberList": [{"id": "long", "userName": "string", "email": "string", "phone": "string", "createdAt": "datetime"}], "totalPage": "int"}` |
+| 탈퇴 회원 목록 조회 | GET | /api/admin/member | 탈퇴 상태의 회원 정보 목록 조회 | - | - | 성공 200: `{"memberList": [{"id": "long", "userName": "string", "email": "string", "phone": "string", "createdAt": "datetime"}], "totalPage": "int"}` |
+| 회원 탈퇴 | DELETE | /api/admin/member | 특정 회원 탈퇴 기능 | - | memberId | 성공 200: `{"message": "회원 정지 완료 : memberId"}` |
+
+## 배너 관리
+
+| MVP | Method | URI | Description | Request Body | Request Params | Response |
+|-----|---------|-----|-------------|--------------|----------------|----------|
+| 배너 목록 조회 | GET | /api/banners | 전체 배너 조회 | - | - | 성공 200 OK: `[{"id": "Long", "title": "string", "imageUrl": "string", "displayOrder": "integer", "targetUrl": "string"}]` |
+| 배너 상세 조회 | GET | /api/banners/{id} | 특정 배너 상세 정보 조회 | - | - | 성공 200: `{"id": "Long", "title": "string", "imageUrl": "string", "displayOrder": "integer", "targetUrl": "string"}` |
+| 배너 생성 | POST | /api/admin/banners | 새로운 배너 생성 | `{"title": "string", "displayOrder": "integer", "image": "multipart file", "targetUrl": "string"}` | - | 성공 200 OK: `{"message": "Banner created"}` |
+| 배너 수정 | PUT | /api/admin/banners/{id} | 배너 정보 수정 | `{"title": "string", "displayOrder": "integer", "image": "multipart file", "targetUrl": "string"}` | - | 성공 200 OK: `{"message": "Banner updated"}` |
+| 배너 삭제 | DELETE | /api/admin/banners/{id} | 배너 삭제 | - | - | 성공 204 NO CONTENT: `{"message": "Banner deleted"}` |
+
+## 카테고리 관리
+
+| MVP | Method | URI | Description | Request Body | Request Params | Response |
+|-----|---------|-----|-------------|--------------|----------------|----------|
+| 카테고리 목록 조회 | GET | /api/categories | 전체 카테고리 조회 | - | - | 성공 200 OK: `[{"id": "Long", "name": "string", "displayOrder": "Long", "mainDisplayOrder": "Long", "isDeleted": "Boolean", "parentId": "Long", "imageUrl": "string"}]` |
+| 카테고리 생성 | POST | /api/admin/categories | 새로운 카테고리 생성 | `{"name": "string", "displayOrder": "Long", "mainDisplayOrder": "Long", "isDeleted": "Boolean", "parentId": "Long", "imageUrl": "string"}` | - | 성공 201 CREATED: `{"message": "Category created"}` |
+| 카테고리 수정 | PUT | /api/admin/categories/{id} | 카테고리 정보 수정 | `{"name": "string", "displayOrder": "Long", "mainDisplayOrder": "Long", "isDeleted": "Boolean", "parentId": "Long", "imageUrl": "string"}` | - | 성공 200 OK: `{"message": "Category updated"}` |
+| 카테고리 삭제 | DELETE | /api/admin/categories/{id} | 카테고리 삭제 | - | - | 성공 204 NO CONTENT: `{"message": "Category deleted"}` |
+
+## 상품 조회
+
+| MVP | Method | URI | Description | Request Body | Request Params | Response |
+|-----|---------|-----|-------------|--------------|----------------|----------|
+| 상품 목록 조회 | GET | /api/products | 전체 상품 목록 조회 (페이지네이션, 정렬, 검색 적용) | - | `{"page": "int", "size": "int", "sortField": "string", "sortDir": "string", "keyword": "string"}` | 성공 200 OK: 상품 목록 조회 성공 `{"id": "Long", "categoryId": "Long", "categoryName": "string", "productName": "string", "price": "int", "createdAt": "datetime", "soldOut": "boolean"}` 실패 400 BAD REQUEST: 잘못된 요청 |
+| 카테고리별 상품 목록 조회 | GET | /api/products/category/{categoryId} | 특정 카테고리 상품 목록 조회 (페이지네이션, 정렬, 검색 적용) | - | `{"categoryId": "Long", "page": "int", "size": "int", "sortField": "string", "sortDir": "string", "keyword": "string"}` | 성공 200 OK: 카테고리별 상품 목록 조회 성공 `{"id": "Long", "categoryId": "Long", "categoryName": "string", "productName": "string", "price": "int", "createdAt": "datetime", "soldOut": "boolean"}` 실패 400 BAD REQUEST: 잘못된 요청 |
+| 상품 상세 조회 | GET | /api/products/{id} | 특정 상품 상세 조회 | - | `{"id": "Long"}` | **200 OK**: 상품 상세 조회 성공 `{"id": "Long", "categoryId": "Long", "categoryName": "string", "productName": "string", "price": "int", "info": "string", "manufacturer": "string", "productImgUrls": ["url1", "url2"], "createdAt": "datetime", "updatedAt": "datetime", "soldOut": "boolean"}` 실패 400 BAD REQUEST: 잘못된 요청 404 Not Found: 상품을 찾을 수 없음 |
+| 카테고리 이름별 상품 목록 조회 | GET | /api/products/byCategory | 카테고리 이름을 기반으로 상품 목록 조회 | - | `{"page": "int", "size": "int", "sortField": "string", "sortDir": "string", "keyword": "string"}` | 성공 200 OK: 카테고리 이름별 상품 목록 조회 성공 `{"id": "Long", "categoryId": "Long", "categoryName": "string", "productName": "string", "price": "int", "createdAt": "datetime", "soldOut": "boolean"}` 실패 400 BAD REQUEST: 잘못된 요청 |
+
+## 관리자 - 상품 관리
+
+| MVP | Method | URI | Description | Request Body | Request Params | Response |
+|-----|---------|-----|-------------|--------------|----------------|----------|
+| 상품 등록 | POST | /api/admin/products | 새로운 상품을 등록하며 이미지를 함께 업로드합니다. | `{"categoryName": "String", "productName": "String", "price": "Integer", "info": "String", "stock": "Integer", "manufacturer": "String", "productImgUrls": "Array", "productDescImgUrls": "Array"}` | - | 성공 201 CREATED: 상품 등록 성공 `{"id": "Long", "categoryId": "Long", "categoryName": "String", "productName": "String", "price": "Integer", "info": "String", "stock": "Integer", "productImgUrls": ["url1", "url2"], "productDescImgUrls": ["url1", "url2"], "createdAt": "datetime", "soldOut": "boolean"}` 실패 400 BAD REQUEST: 잘못된 요청 401 UNAUTHORIZED: 인증되지 않은 사용자 404 NOT FOUND: 카테고리가 존재하지 않음 |
+| 상품 수정 | PUT | /api/admin/products/{id} | 기존 상품의 정보를 수정합니다. 이미지를 함께 수정할 수 있습니다. | `{"categoryName": "String", "productName": "String", "price": "Integer", "info": "String", "stock": "Integer", "manufacturer": "String", "productImgUrls": "Array", "productDescImgUrls": "Array"}` | - | 성공 200 OK: 상품 수정 성공 `{"id": "Long", "categoryId": "Long", "categoryName": "String", "productName": "String", "price": "Integer", "info": "String", "stock": "Integer", "productImgUrls": ["url1", "url2"], "productDescImgUrls": ["url1", "url2"], "createdAt": "datetime", "soldOut": "boolean"}` 실패 400 BAD REQUEST: 잘못된 요청 401 UNAUTHORIZED: 인증되지 않은 사용자 404 NOT FOUND: 상품을 찾을 수 없음 |
+| 상품 삭제 | DELETE | /api/admin/products/{id} | 상품을 삭제합니다. (soft delete) | - | - | 성공 200 OK: 상품 삭제 성공 `{"id": "Long", "categoryId": "Long", "categoryName": "String", "productName": "String", "price": "Integer", "info": "String", "stock": "Integer", "productImgUrls": ["url1", "url2"], "productDescImgUrls": ["url1", "url2"], "createdAt": "datetime", "deleted": "true", "soldOut": "boolean"}` 실패 400 BAD REQUEST: 잘못된 요청 401 UNAUTHORIZED: 인증되지 않은 사용자 404 NOT FOUND: 상품을 찾을 수 없음 |
+| 상품 이미지 삭제 | DELETE | /api/admin/products/{id}/images | 특정 상품의 이미지를 삭제합니다. | - | `"imageUrlsToDelete": "Array"` | 성공 200 OK: 이미지 삭제 성공 `{"message": "이미지가 성공적으로 삭제되었습니다."}` 실패 400 BAD REQUEST: 잘못된 요청 401 UNAUTHORIZED: 인증되지 않은 사용자 404 NOT FOUND: 상품을 찾을 수 없음 |
+| 상품 설명 이미지 삭제 | DELETE | /api/admin/products/{id}/description-images | 특정 상품의 설명 이미지를 삭제합니다. | - | `"descImageUrlsToDelete": "Array"` | 성공 200 OK: 설명 이미지 삭제 성공 `{"message": "설명 이미지가 성공적으로 삭제되었습니다."}` 실패 400 BAD REQUEST: 잘못된 요청 401 UNAUTHORIZED: 인증되지 않은 사용자 404 NOT FOUND: 상품을 찾을 수 없음 |
+
+## 이미지 관리
+
+| MVP | Method | URI | Description | Request Body | Request Params | Response |
+|-----|---------|-----|-------------|--------------|----------------|----------|
+| 이미지 업로드 | POST | /api/images/upload | S3 버킷에 이미지를 업로드합니다. | MultipartFile (image 파일) | - | 성공 200 OK: 이미지 업로드 성공 `{"imageUrl": "string"}` 실패 400 BAD REQUEST |
+| 이미지 삭제 | DELETE | /api/images/delete | S3 버킷에서 이미지를 삭제합니다. | - | imageAddress (String) | 성공 200 OK: 이미지 삭제 성공 `{"message": "이미지가 성공적으로 삭제되었습니다."}` 실패 400 BAD REQUEST |
+
+## 장바구니 관리
+
+| MVP | Method | URI | Description | Headers | Request Body | Response |
+|-----|---------|-----|-------------|---------|--------------|----------|
+| 조회 | GET | /api/carts | 장바구니 목록 조회 | Authorization: Bearer JWT_TOKEN | - | 성공 200 OK: `{"message": "장바구니 조회 완료했습니다!", "carts": [{"productId": Long, "quantity": int}]}` 실패 403 FORBIDDEN: "권한이 없는 사용자입니다." 500 INTERNAL SERVER ERROR: "서버 에러" |
+| 추가 | POST | /api/cart | 장바구니 추가 | Authorization: Bearer JWT_TOKEN | `{"productId": Long, "quantity": int}` | 성공 201 CREATED: "장바구니가 추가되었습니다! cartId: " + cartId 실패 400 BAD REQUEST: "상품 수량은 1개 이상 20개 이하여야 합니다." 403 FORBIDDEN: "권한이 없는 사용자입니다." 404 NOT FOUND: "해당 상품을 찾을 수 없습니다." 404 NOT FOUND: "해당하는 정보의 사용자를 찾을 수 없습니다." 500 INTERNAL SERVER ERROR: "서버 에러" |
+| 수정 | PUT | /api/cart | 장바구니의 정보 수정 | Authorization: Bearer JWT_TOKEN | `{"productId": Long, "quantity": int}` | 성공 200 OK: "장바구니가 수정되었습니다! cartId: " + cartId 실패 400 BAD REQUEST: "상품 수량은 1개 이상 20개 이하여야 합니다." 403 FORBIDDEN: "권한이 없는 사용자입니다." 404 NOT FOUND: "해당 상품을 찾을 수 없습니다." 404 NOT FOUND: "해당하는 정보의 사용자를 찾을 수 없습니다." 404 NOT FOUND: "해당 장바구니를 찾을 수 없습니다." 500 INTERNAL SERVER ERROR: "서버 에러" |
+| 단일 삭제 | DELETE | /api/cart/{productId} | 장바구니 단일 삭제 | Authorization: Bearer JWT_TOKEN | - | 성공 200 OK: "장바구니가 삭제되었습니다! cartId: " + cartId 실패 403 FORBIDDEN: "권한이 없는 사용자입니다." 404 NOT FOUND: "해당 장바구니를 찾을 수 없습니다." 500 INTERNAL SERVER ERROR: "서버 에러" |
+| 전체 삭제 | DELETE | /api/carts | 장바구니 초기화 | Authorization: Bearer JWT_TOKEN | - | 성공 200 OK: "장바구니가 초기화되었습니다!" |
+
+## 주문 관리 (사용자)
+
+| MVP | Method | URI | Description | Request Body | Request Params | Response |
+|-----|---------|-----|-------------|--------------|----------------|----------|
+| 전체 주문 조회 | GET | /api/orders | 전체 주문 조회 | - | `{"page":"int", "productName":"string"}` | 성공 200 OK: `{"orders": [{"orderId": "int", "orderStatus": "string", "totalPrice": "int", "discountedTotalPrice": "int", "deliveryAddress": "string", "productNames": ["string"], "productImgUrl": "string", "createdAt": "localDateTime"}], "totalPages": "int"}` 실패 403 FORBIDDEN: "권한이 없습니다." 500 INTERNAL SERVER ERROR: "서버 에러" |
+| 주문 상세 조회 | GET | /api/orders/{order_id} | 특정 주문 조회 | - | - | 성공 200 OK: "주문 조회 완료" `{"orderId": "Long", "orderStatus": "string", "totalPrice": "int", "discountedTotalPrice": "int", "deliveryFee": "int", "postalCode": "string", "deliveryAddress": "string", "detailedAddress": "string", "deliveryReceiver": "string", "deliveryPhone": "string", "orderProducts": [{"orderProductName": "string", "orderProductPrice": "int", "count": "int"}], "createdAt": "datetime"}` 실패 404 NOT FOUND: "주문 ID가 존재하지 않습니다." |
+| 주문 생성 | POST | /api/order | 사용자 주문 생성 | `{"postalCode": "string", "deliveryAddress": "string", "detailedAddress": "string", "deliveryReceiver": "string", "deliveryPhone": "string", "deliveryMemo": "string", "deliveryFee": "int", "orderItems": [{"productId": "int", "productName": "string", "quantity": "int", "itemPrice": "int", "originalTotalPrice": "int", "discountedTotalPrice": "int", "couponName": "string", "couponMemberId": "int"}]}` | - | 성공 201 CREATED: `{"orderId": "int", "orderStatus": "string", "totalPrice": "int", "discountedTotalPrice": "int", "deliveryFee": "int", "postalCode": "string", "deliveryAddress": "string", "detailedAddress": "string", "deliveryReceiver": "string", "deliveryPhone": "string", "deliveryMemo": "string", "createdAt": "localDateTime", "orderProducts": [{"productId": "int", "orderProductName": "string", "orderProductPrice": "int", "count": "int", "discountedPrice": "int", "couponName": "string", "productImgUrl": "stirng"}]}` 실패 400 BAD REQUEST: "품절된 상품" 403 FORBIDDEN: "권한이 없습니다." 404 NOT FOUND: "비어있는 장바구니" 500 INTERNAL SERVER ERROR: "서버 에러" |
+| 주문 수정 | PATCH | /api/orders/{order_id} | 사용자 주문 수정 (배송 전이면 배송지 수정 가능) | `{"deliveryAddress": "string", "deliveryReceiver": "string", "deliveryPhone": "string"}` | - | 성공 200 OK: "주문 배송지 수정 완료" `{"orderId": "Long", "orderStatus": "string", "totalPrice": "int", "deliveryFee": "int", "deliveryAddress": "string", "deliveryReceiver": "string", "deliveryPhone": "string", "orderProductIds": [int], "createdAt": "datetime"}` 실패 404 NOT FOUND: "주문 ID가 존재하지 않습니다." |
+| 주문 삭제 | DELETE | /api/orders/{order_id} | 주문 취소 (배송 전이면 주문 삭제 가능) 주문 상태 변경 | - | - | 성공 200 OK: "주문 취소 완료" + order_id 실패 403 FORBIDDEN: "권한이 없습니다." 404 NOT FOUND: "주문 ID가 존재하지 않습니다." |
+
+## 주문 관리 (관리자)
+
+| MVP | Method | URI | Description | Request Body | Request Params | Response |
+|-----|---------|-----|-------------|--------------|----------------|----------|
+| 전체 주문 조회 | GET | /api/admin/orders | 모든 회원의 전체 주문 조회 | - | `{"page": "int", "orderStatus": "string", "startDate": "localDateTime", "endDate": "localDateTime"}` | 성공 200 OK: `[{"orders": [{"orderId": "int", "orderStatus": "string", "totalPrice": "int", "discountedTotalPrice": "int", "email": "string", "createdAt": "localDateTime", "coupons": [{"couponId": "int", "name": "string", "discountPrice": "int"}]}], "totalPages": "int"}]` 실패 403 FORBIDDEN: "권한이 없습니다." 500 INTERNAL SERVER ERROR: "서버 에러" |
+| 주문 수정 | PATCH | /api/admin/orders/{order_id}/status | 주문 상태 수정 | `{"status": "string"}` | - | 성공 200 OK: "주문 상태 변경 완료" `{"orderId": "Long", "orderStatus": "string", "totalPrice": "int", "deliveryAddress": "string", "createdAt": "datetime"}` 실패 403 FORBIDDEN: "권한이 없습니다." 404 NOT FOUND: "주문 ID가 존재하지 않습니다." |
+| 주문 삭제 | DELETE | /api/admin/orders/{order_id} | 특정 주문 삭제 (재고 이슈 등으로 인한) | - | - | 성공 200 OK: "주문 삭제 완료" + order_id `{"order_id": "Long", "is_deleted": "string"}` 실패 403 FORBIDDEN: "권한이 업습니다." 404 NOT FOUND: "주문 ID가 존재하지 않습니다." |
+
+## 쿠폰 관리 (관리자)
+
+| MVP | Method | URI | Description | Headers | Request Body | Request Param | Response |
+|-----|---------|-----|-------------|---------|--------------|---------------|----------|
+| 쿠폰 목록 조회 | GET | /api/admin/coupons | 존재하는 쿠폰 전체 조회 (유효한 쿠폰만 조회 / 전체 쿠폰 조회) | Authorization: Bearer JWT_TOKEN | - | `{"page": int, "includeInActiveCoupons": boolean}` | 성공 200 OK: `{"message": "쿠폰 목록 조회 완료했습니다!", "coupons": [{"id": Long, "name": String, "code": String, "type": CouponType, "value": int, "percentage": int, "minValue": int, "active": boolean, "expiredAt": LocalDate, "categoryName": String, "used": boolean}], "totalPages": int}` 실패 403 FORBIDDEN: "권한이 없는 사용자입니다." 404 NOT FOUND: "해당하는 정보의 사용자를 찾을 수 없습니다." 500 INTERNAL SERVER ERROR: "서버 에러" |
+| 특정 쿠폰 보유 회원 목록 조회 | GET | /api/admin/coupons/{couponId} | couponId에 해당하는 쿠폰을 보유한 회원 목록 조회 | Authorization: Bearer JWT_TOKEN | - | `{"page": int}` | 성공 200 OK: `{"message": "쿠폰 보유 회원 목록 조회 완료했습니다!", "members": [{"email": String, "userName": String}], "totalPages": int}` 실패 403 FORBIDDEN: "권한이 없는 사용자입니다." 404 NOT FOUND: "해당하는 정보의 사용자를 찾을 수 없습니다." 500 INTERNAL SERVER ERROR: "서버 에러" |
+| 쿠폰 생성 | POST | /api/admin/coupon | 새로운 쿠폰 생성 | Authorization: Bearer JWT_TOKEN | `{"name": String, "type": CouponType, "value": int, "percentage": int, "minValue": int, "expiredAt": LocalDate, "categoryId": Long}` | - | 성공 201 CREATED: "쿠폰이 생성되었습니다! couponId: " + couponId 실패 400 BAD REQUEST: "쿠폰 생성 정보가 유효하지 않습니다." 403 FORBIDDEN: "권한이 없는 사용자입니다." 404 NOT FOUND: "해당 카테고리를 찾을 수 없습니다." 404 NOT FOUND: "해당하는 정보의 사용자를 찾을 수 없습니다." 500 INTERNAL SERVER ERROR: "서버 에러" |
+| 쿠폰 비활성화 | DELETE | /api/admin/coupon/{couponId} | 쿠폰 비활성화 | Authorization: Bearer JWT_TOKEN | - | - | 성공 200 OK: "쿠폰이 비활성화 되었습니다! couponId: " + couponId 실패 403 FORBIDDEN: "권한이 없는 사용자입니다." 404 NOT FOUND: "해당 쿠폰을 찾을 수 없습니다." 404 NOT FOUND: "해당하는 정보의 사용자를 찾을 수 없습니다." 500 INTERNAL SERVER ERROR: "서버 에러" |
+| 쿠폰 이메일 전송 | POST | /api/admin/coupon/email | 쿠폰 미보유 회원에게 쿠폰 이메일 전송 | Authorization: Bearer JWT_TOKEN | `{"couponId": Long, "address": String, "template": String}` | - | 성공 200 OK: "쿠폰 이메일 전송을 완료했습니다! email: " + email 실패 400 BAD REQUEST: "쿠폰 정보가 유효하지 않습니다." 400 BAD REQUEST: "이메일 정보가 유효하지 않습니다." 403 FORBIDDEN: "권한이 없는 사용자입니다." 404 NOT FOUND: "해당 쿠폰을 찾을 수 없습니다." 404 NOT FOUND: "해당하는 정보의 사용자를 찾을 수 없습니다." 500 INTERNAL SERVER ERROR: "서버 에러" |
+| 쿠폰 미보유 회원 조회 | GET | /api/admin/c
